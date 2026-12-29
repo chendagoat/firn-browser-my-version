@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffe4b2">
+  <title>Firn Browser — Browse freely.</title>
+  <meta name="description" content="Try Firn, a desktop browser with Spaces, split tabs and a sidebar you can make your own. Download for Windows 11 and Apple Silicon Macs.">
+  <meta property="og:title" content="Firn Browser — Browse freely.">
+  <meta property="og:description" content="Make room for the web with Spaces, split tabs and a customizable sidebar.">
+  <meta property="og:image" content="https://themostsussybaka-oss.github.io/firn-browser/assets/valley.webp">
+  <link rel="icon" href="assets/fern.png">
+  <link rel="preload" as="image" href="assets/valley.webp">
+  <link rel="preload" as="font" type="font/woff2" href="assets/outfit.woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="site.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="win" viewBox="0 0 24 24"><path fill="currentColor" d="M1 3.8 10 2.6v8.6H1zm10.6-1.4L23 1v10.2H11.6zM1 12.8h9v8.6l-9-1.2zm10.6 0H23V23l-11.4-1.5z"/></symbol>
+  <symbol id="mac" viewBox="0 0 24 24"><path fill="currentColor" d="M17.1.8c.2 2.8-2.2 5.4-4.9 5.3C12 3.5 14.4 1 17.1.8ZM20.9 8.4c-3.5 2.2-3.2 7 .6 8.5-.8 2.2-3.1 6.1-5.2 6.1-1.4 0-2.2-1-4.1-1s-2.7 1-4 1C5.6 23 2.4 17 2.4 12.6c0-3.9 2.6-6.5 5.7-6.5 1.6 0 3.1 1.1 4.1 1.1.9 0 2.9-1.2 4.6-1.2 1.8 0 3.2.8 4.1 2.4Z"/></symbol>
+  <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.26.79-.56v-2.16c-3.24.7-3.92-1.38-3.92-1.38-.53-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.78 1.19 1.78 1.19 1.04 1.78 2.72 1.26 3.39.96.1-.76.4-1.27.74-1.56-2.58-.3-5.3-1.3-5.3-5.74 0-1.27.46-2.31 1.2-3.12-.12-.29-.51-1.48.12-3.08 0 0 .98-.31 3.21 1.19a11.45 11.45 0 0 1 5.84 0c2.22-1.5 3.2-1.19 3.2-1.19.64 1.6.24 2.79.12 3.08.75.81 1.2 1.85 1.2 3.12 0 4.46-2.72 5.44-5.32 5.73.42.36.8 1.07.8 2.16v3.21c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 22S4 14 4 9a8 8 0 0 1 16 0c0 5-8 13-8 13Z" fill="currentColor"/><circle cx="12" cy="9" r="3" fill="white"/></symbol>
+</svg>
+<header>
+  <nav class="wrap" aria-label="Main">
+    <a href="#home" class="logo"><img src="assets/fern.png" alt="" width="39" height="39">Firn</a>
+    <div class="navlinks" id="navlinks">
+      <a href="#try">Try Firn</a><a href="#features">Features</a><a href="#faq">FAQ</a>
+      <a href="https://github.com/themostsussybaka-oss/firn-browser" target="_blank" rel="noopener"><svg><use href="#github"/></svg>GitHub</a>
+    </div>
+    <a href="#download" class="pill"><svg><use href="#down"/></svg>Download</a>
+    <button class="menu" aria-expanded="false" aria-controls="navlinks" aria-label="Toggle navigation"><span></span><span></span></button>
+  </nav>
+</header>
+<main>
+  <section class="hero" id="home" aria-label="Firn browser">
+    <div class="scene" aria-hidden="true">
+      <div class="sun"><i></i></div>
+      <svg viewBox="0 0 180 70" class="flock"><g fill="none" stroke="#423c26" stroke-width="2.2" stroke-linecap="round"><path d="M4 34q8-2 14 5 5-9 14-9"/><path d="M57 12q11 0 15 7 5-9 16-10"/><path d="M99 46q6-2 11 3 4-6 10-7"/><path d="M142 26q6-1 9 3 4-6 10-6"/></g></svg>
+      <canvas></canvas>
+    </div>
+    <div class="wrap intro">
+      <h1>Browse<br>freely.</h1>
+      <div class="picker" role="group" aria-label="Choose a Firn download">
+        <button data-os="windows" aria-pressed="true" aria-label="Windows"><svg><use href="#win"/></svg><span>Windows</span></button>
+        <button data-os="mac" aria-pressed="false" aria-label="macOS"><svg><use href="#mac"/></svg><span>macOS</span></button>
+        <span class="arch" aria-live="polite">x64</span>
+        <a class="get" href="https://github.com/themostsussybaka-oss/firn-browser/releases/download/v0.1.0/Firn-0.1.0-windows-x86_64.exe"><svg><use href="#down"/></svg>Download</a>
+      </div>
+    </div>
+    <a class="scroll" href="#try" aria-label="Explore the interactive demo"><svg><use href="#arrow"/></svg></a>
+    <button class="pause" aria-label="Pause animations" title="Pause animations"><i></i></button>
+  </section>
+
+  <section id="try" aria-label="Try split view">
+    <div class="browser" data-stage="start">
+      <aside>
+        <div class="toolbar" aria-hidden="true"><i></i><i></i><i></i><span>‹　›　↻</span></div>
+        <span class="address">firn.local</span>
+        <div class="pins" aria-hidden="true"><b>W</b><b><svg><use href="#github"/></svg></b><b>✳</b></div>
+        <div class="tabs" role="group" aria-label="Demo tabs">
+          <button data-tab="start" aria-pressed="true"><img src="assets/fern.png" alt="">Firn Browser</button>
+          <button data-tab="guide" aria-pressed="false" draggable="true"><span class="book">W</span>Fern field guide</button>
+          <button data-tab="map" aria-pressed="false" draggable="true"><svg><use href="#pin"/></svg>Forest trail</button>
+        </div>
+        <button class="split">◫　Split view</button>
+        <div class="aside-foot"><img src="assets/fern.png" alt="">Personal</div>
+      </aside>
+      <div class="pages">
+        <div class="start"><div class="tiny-sun"></div><strong>Browse<br>freely.</strong></div>
+        <article class="guide">
+          <span>FIELD NOTES　/　01</span>
+          <h3>Western sword fern</h3>
+          <em>Polystichum munitum</em>
+          <div class="crop"></div>
+          <p>Look for long, arching fronds on the shaded forest floor. Each leaflet has a little thumb at its base, like the hilt of a sword.</p>
+        </article>
+        <div class="map">
+          <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><pattern id="trees" width="32" height="36" patternUnits="userSpaceOnUse"><path fill="#8cc297" d="M11 9 6 20h10zM26 27l-3 6h6z"/></pattern></defs>
+            <rect width="600" height="420" fill="#e5efd6"/>
+            <path fill="#c1e3bd" d="M0 0H600V199Q535 212 510 158T405 94Q290 74 273 183T143 284L0 304ZM100 420Q219 373 320 270T510 235L600 312V420"/>
+            <rect width="600" height="420" fill="url(#trees)"/>
+            <g fill="none" stroke-linecap="round">
+              <path stroke="#93d3e2" stroke-width="17" d="M539-40C389 52 526 107 371 147S421 255 309 310 252 359 226 451"/>
+              <path stroke="#fff" stroke-width="20" d="M-20 222Q118 185 288 310T631 189M86-12Q51 150 157 209T-10 412"/>
+              <path stroke="#a78f70" stroke-width="2" stroke-dasharray="4 5" d="M-20 222Q118 185 288 310T631 189M86-12Q51 150 157 209T-10 412"/>
+              <path stroke="#20755d" stroke-width="6" d="M174 241Q178 191 249 186T284 137Q253 78 340 89C472 110 344 189 431 230Q469 246 449 287T390 302Q301 337 219 266Z"/>
+            </g>
+            <g font-family="Outfit, sans-serif" font-size="13" fill="#335c4b"><text x="235" y="346">Fern Creek</text><text x="355" y="197">Cedar Ridge</text><text x="154" y="132">Lookout</text></g>
+          </svg>
+          <span class="marker"><svg><use href="#pin"/></svg>Fern Hollow</span>
+        </div>
+        <div class="zone">Drop here to split</div>
+      </div>
+      <div class="hint"><svg viewBox="0 0 140 95" aria-hidden="true"><path d="M134 85C78 95 76 46 97 55S90 93 58 55Q31 17 7 12M16 30 6 11 31 8"/></svg><span>Try this tab</span></div>
+    </div>
+    <div class="demo-foot"><span aria-live="polite">Try switching tabs in Firn.</span><button>↻　Reset demo</button></div>
+  </section>
+
+  <section class="wrap features" id="features">
+    <h2>Make it yours.</h2>
+    <div class="cards">
+      <article class="colors">
+        <h3>A color for every Space.</h3><p>Keep work and personal tabs separate. Choose a tint for each sidebar so you always know where you are.</p>
+        <div class="swatches" role="group" aria-label="Preview a sidebar color">
+          <button aria-label="Mint" aria-pressed="true" style="--swatch:#58ad8b;--tint:#bce6cf"></button>
+          <button aria-label="Sky" aria-pressed="false" style="--swatch:#699cd8;--tint:#c7dff8"></button>
+          <button aria-label="Iris" aria-pressed="false" style="--swatch:#9386ce;--tint:#dbd2fb"></button>
+          <button aria-label="Peach" aria-pressed="false" style="--swatch:#eb945f;--tint:#ffcfb3"></button>
+        </div>
+        <div class="sample"><span>●　●　●</span><b>Personal</b><div>Search or enter address</div><div>＋　New Tab</div></div>
+      </article>
+      <article class="focus">
+        <h3>Room for the page.</h3><p>Pin your favorites, move tabs to either side or keep them on top. Compact mode tucks the sidebar away until you need it.</p>
+        <div class="mini"><div><b>W</b><b><svg><use href="#github"/></svg></b></div><div><img src="assets/fern.png" alt="">Fern Hollow</div><div>＋　New Tab</div></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap faq" id="faq">
+    <h2>Questions?</h2>
+    <div>
+      <details><summary>Which computers can run Firn?</summary><p>Firn runs on Windows 11 x64 and on Apple Silicon Macs with macOS 14 or later. The Mac version is a preview. Intel Macs, Linux and mobile devices aren’t supported.</p></details>
+      <details><summary>How do I install it?</summary><p>On Windows, open the setup file. It installs Firn for your account and can download WebView2 if needed. On a Mac, open the disk image, drag Firn to Applications, then eject the disk image.</p><p>This early build has no Windows publisher signature or Apple notarization. Your system may warn you or block installation. Check the file’s SHA-256 against the <a href="https://github.com/themostsussybaka-oss/firn-browser/releases/tag/v0.1.0">release notes</a> before installing.</p></details>
+      <details><summary>How do I open two tabs side by side?</summary><p>Drag a tab to the edge of the page and drop it when you see the split preview. Try the <a href="#try">interactive demo</a> above.</p></details>
+      <details><summary>How do I update Firn?</summary><p>Quit Firn, then install the latest release over your existing copy. Your browsing profile stays separate from the app. This preview does not update automatically.</p></details>
+    </div>
+  </section>
+  <section id="download">
+    <h2>Get Firn.</h2>
+    <p>Version 0.1.0　·　Desktop preview</p>
+    <div class="platforms">
+      <a data-file="windows" href="https://github.com/themostsussybaka-oss/firn-browser/releases/download/v0.1.0/Firn-0.1.0-windows-x86_64.exe"><svg><use href="#win"/></svg><span>Windows 11<small>x64 · EXE</small></span><svg><use href="#down"/></svg></a>
+      <a data-file="mac" href="https://github.com/themostsussybaka-oss/firn-browser/releases/download/v0.1.0/Firn-Apple-Silicon.dmg"><svg><use href="#mac"/></svg><span>macOS 14+<small>Apple Silicon · DMG</small></span><svg><use href="#down"/></svg></a>
+    </div>
+    <small>Windows is unsigned and macOS is not notarized. <a href="https://github.com/themostsussybaka-oss/firn-browser/releases/tag/v0.1.0">Release notes &amp; checksums ↗</a></small>
+  </section>
+</main>
+<footer><div class="wrap"><a class="logo" href="#home"><img src="assets/fern.png" alt="">Firn</a><a href="#faq">FAQ</a><a href="https://github.com/themostsussybaka-oss/firn-browser/issues">Report an issue ↗</a><a href="#home">Back to top ↑</a></div></footer>
+</body>
+</html>
