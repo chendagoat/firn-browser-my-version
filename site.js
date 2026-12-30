@@ -151,8 +151,10 @@ function zoom(progress) {
   const scaleY = 1 + (sy-1)*remaining;
   const dx = -(x + insetX*sx)*remaining;
   const dy = -(y + insetY*sy)*remaining;
-  // Preserve the lettering and the round sun when the window and tab
-  // have different aspect ratios.
+  // Keep the painting proportional while the two axes of the demo scale independently.
+  const aspect = pages.offsetWidth * scaleX / (pages.offsetHeight * scaleY);
+  const photo = 2880 / 1993;
+  viewport.style.setProperty('--painting', Math.max(1,photo/aspect)*100 + '% ' + Math.max(1,aspect/photo)*100 + '%');
   const inner = 1 - progress * (1 - (mobile ? .78 : 1/Math.max(sx,sy)));
   viewport.style.setProperty('--zoom', progress === 1 ? 'none' :
     'translate3d(' + dx + 'px,' + dy + 'px,0) scale(' + scaleX + ',' + scaleY + ')');
@@ -187,7 +189,7 @@ addEventListener('scroll',onScroll,{passive:true});
 addEventListener('resize',measure);
 document.fonts.ready.then(measure);
 
-// Use a bounded, low-resolution transparent canvas only while the forest is in view.
+// Use a bounded, low-resolution transparent canvas only while the painting is in view.
 const hero = $('.hero'), canvas = $('.scene canvas'), ctx = canvas.getContext('2d');
 const pause = $('.pause');
 let width, height, paused = reduced.matches, visible = true, frame, last = 0, tick = 0;
@@ -218,7 +220,7 @@ function point(e) {
 }
 hero.addEventListener('pointermove',point,{passive:true});
 hero.addEventListener('pointerdown',point,{passive:true});
-const motes = Array.from({length:50},() => [Math.random(),Math.random(),Math.random()*6.28]);
+const motes = Array.from({length:30},() => [Math.random(),Math.random(),Math.random()*6.28]);
 function paint(now) {
   frame = requestAnimationFrame(paint);
   if (now-last < 32) return;
@@ -242,7 +244,7 @@ function paint(now) {
     ctx.translate(item.x+age*15*item.side,item.y+age*age*9);
     ctx.rotate(item.turn+age*2*item.side);ctx.scale(1-age*.35,1-age*.35);
     ctx.beginPath();ctx.moveTo(-8,0);ctx.quadraticCurveTo(0,-8,8,0);ctx.quadraticCurveTo(0,7,-8,0);
-    ctx.fillStyle=item.side>0?'#ffe16c':'#c5ed86';ctx.fill();ctx.restore();
+    ctx.fillStyle=item.side>0?'#ffdb8d':'#d6b374';ctx.fill();ctx.restore();
   }
   ctx.globalAlpha=1;
 }
