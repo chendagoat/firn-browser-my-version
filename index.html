@@ -4,16 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#ffe4b2">
-  <title>Firn Browser — Browse freely.</title>
+  <title>Firn Browser — Start fresh.</title>
   <meta name="description" content="Try Firn, a desktop browser with Spaces, split tabs and a sidebar you can make your own. Download for Windows 11 and Apple Silicon Macs.">
-  <meta property="og:title" content="Firn Browser — Browse freely.">
+  <meta property="og:title" content="Firn Browser — Start fresh.">
   <meta property="og:description" content="Make room for the web with Spaces, split tabs and a customizable sidebar.">
   <meta property="og:image" content="https://themostsussybaka-oss.github.io/firn-browser/assets/valley.webp">
   <link rel="icon" href="assets/fern.png">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fraunces.woff2" crossorigin>
   <link rel="preload" as="image" href="assets/valley.webp">
   <link rel="preload" as="font" type="font/woff2" href="assets/outfit.woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
-  <script defer src="site.js"></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="site.js?v=2"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -36,69 +37,72 @@
   </nav>
 </header>
 <main>
-  <section class="hero" id="home" aria-label="Firn browser">
-    <div class="scene" aria-hidden="true">
-      <div class="sun"><i></i></div>
-      <svg viewBox="0 0 180 70" class="flock"><g fill="none" stroke="#423c26" stroke-width="2.2" stroke-linecap="round"><path d="M4 34q8-2 14 5 5-9 14-9"/><path d="M57 12q11 0 15 7 5-9 16-10"/><path d="M99 46q6-2 11 3 4-6 10-7"/><path d="M142 26q6-1 9 3 4-6 10-6"/></g></svg>
-      <canvas></canvas>
-    </div>
-    <div class="wrap intro">
-      <h1>Browse<br>freely.</h1>
-      <div class="picker" role="group" aria-label="Choose a Firn download">
-        <button data-os="windows" aria-pressed="true" aria-label="Windows"><svg><use href="#win"/></svg><span>Windows</span></button>
-        <button data-os="mac" aria-pressed="false" aria-label="macOS"><svg><use href="#mac"/></svg><span>macOS</span></button>
-        <span class="arch" aria-live="polite">x64</span>
-        <a class="get" href="https://github.com/themostsussybaka-oss/firn-browser/releases/download/v0.1.0/Firn-0.1.0-windows-x86_64.exe"><svg><use href="#down"/></svg>Download</a>
-      </div>
-    </div>
-    <a class="scroll" href="#try" aria-label="Explore the interactive demo"><svg><use href="#arrow"/></svg></a>
-    <button class="pause" aria-label="Pause animations" title="Pause animations"><i></i></button>
-  </section>
-
-  <section id="try" aria-label="Try split view">
-    <div class="browser" data-stage="start">
-      <aside>
-        <div class="toolbar" aria-hidden="true"><i></i><i></i><i></i><span>‹　›　↻</span></div>
-        <span class="address">firn.local</span>
-        <div class="pins" aria-hidden="true"><b>W</b><b><svg><use href="#github"/></svg></b><b>✳</b></div>
-        <div class="tabs" role="group" aria-label="Demo tabs">
-          <button data-tab="start" aria-pressed="true"><img src="assets/fern.png" alt="">Firn Browser</button>
-          <button data-tab="guide" aria-pressed="false" draggable="true"><span class="book">W</span>Fern field guide</button>
-          <button data-tab="map" aria-pressed="false" draggable="true"><svg><use href="#pin"/></svg>Forest trail</button>
+  <section id="home" aria-label="Firn browser">
+    <div id="try" aria-hidden="true"></div>
+    <div class="stage">
+      <div class="browser" data-stage="start">
+        <aside aria-label="Try split view" inert>
+          <div class="toolbar" aria-hidden="true"><i></i><i></i><i></i><span>‹　›　↻</span></div>
+          <span class="address">firn.local</span>
+          <div class="pins" aria-hidden="true"><b>W</b><b><svg><use href="#github"/></svg></b><b>✳</b></div>
+          <div class="tabs" role="group" aria-label="Demo tabs">
+            <button data-tab="start" aria-pressed="true"><img src="assets/fern.png" alt="">Firn Browser</button>
+            <button data-tab="guide" aria-pressed="false" draggable="true"><span class="book">W</span>Fern field guide</button>
+            <button data-tab="map" aria-pressed="false" draggable="true"><svg><use href="#pin"/></svg>Forest trail</button>
+          </div>
+          <button class="split">◫　Split view</button>
+          <div class="aside-foot"><img src="assets/fern.png" alt="">Personal</div>
+        </aside>
+        <div class="pages">
+          <div class="start">
+            <div class="hero">
+              <div class="scene" aria-hidden="true">
+                <div class="sun"><i></i></div>
+                <svg viewBox="0 0 180 70" class="flock"><g fill="none" stroke="#423c26" stroke-width="2.2" stroke-linecap="round"><path d="M4 34q8-2 14 5 5-9 14-9"/><path d="M57 12q11 0 15 7 5-9 16-10"/><path d="M99 46q6-2 11 3 4-6 10-7"/><path d="M142 26q6-1 9 3 4-6 10-6"/></g></svg>
+                <canvas></canvas>
+              </div>
+              <div class="intro">
+                <h1>Start fresh.</h1>
+                <div class="picker" role="group" aria-label="Choose a Firn download">
+                  <button data-os="windows" aria-pressed="true" aria-label="Windows"><svg><use href="#win"/></svg><span>Windows</span></button>
+                  <button data-os="mac" aria-pressed="false" aria-label="macOS"><svg><use href="#mac"/></svg><span>macOS</span></button>
+                  <span class="arch" aria-live="polite">x64</span>
+                  <a class="get" href="https://github.com/themostsussybaka-oss/firn-browser/releases/download/v0.1.0/Firn-0.1.0-windows-x86_64.exe"><svg><use href="#down"/></svg>Download</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <article class="guide">
+            <span>FIELD NOTES　/　01</span>
+            <h3>Western sword fern</h3>
+            <em>Polystichum munitum</em>
+            <div class="crop"></div>
+            <p>Look for long, arching fronds on the shaded forest floor. Each leaflet has a little thumb at its base, like the hilt of a sword.</p>
+          </article>
+          <div class="map">
+            <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs><pattern id="trees" width="32" height="36" patternUnits="userSpaceOnUse"><path fill="#8cc297" d="M11 9 6 20h10zM26 27l-3 6h6z"/></pattern></defs>
+              <rect width="600" height="420" fill="#e5efd6"/>
+              <path fill="#c1e3bd" d="M0 0H600V199Q535 212 510 158T405 94Q290 74 273 183T143 284L0 304ZM100 420Q219 373 320 270T510 235L600 312V420"/>
+              <rect width="600" height="420" fill="url(#trees)"/>
+              <g fill="none" stroke-linecap="round">
+                <path stroke="#93d3e2" stroke-width="17" d="M539-40C389 52 526 107 371 147S421 255 309 310 252 359 226 451"/>
+                <path stroke="#fff" stroke-width="20" d="M-20 222Q118 185 288 310T631 189M86-12Q51 150 157 209T-10 412"/>
+                <path stroke="#a78f70" stroke-width="2" stroke-dasharray="4 5" d="M-20 222Q118 185 288 310T631 189M86-12Q51 150 157 209T-10 412"/>
+                <path stroke="#20755d" stroke-width="6" d="M174 241Q178 191 249 186T284 137Q253 78 340 89C472 110 344 189 431 230Q469 246 449 287T390 302Q301 337 219 266Z"/>
+              </g>
+              <g font-family="Outfit, sans-serif" font-size="13" fill="#335c4b"><text x="235" y="346">Fern Creek</text><text x="355" y="197">Cedar Ridge</text><text x="154" y="132">Lookout</text></g>
+            </svg>
+            <span class="marker"><svg><use href="#pin"/></svg>Fern Hollow</span>
+          </div>
+          <div class="zone">Drop here to split</div>
         </div>
-        <button class="split">◫　Split view</button>
-        <div class="aside-foot"><img src="assets/fern.png" alt="">Personal</div>
-      </aside>
-      <div class="pages">
-        <div class="start"><div class="tiny-sun"></div><strong>Browse<br>freely.</strong></div>
-        <article class="guide">
-          <span>FIELD NOTES　/　01</span>
-          <h3>Western sword fern</h3>
-          <em>Polystichum munitum</em>
-          <div class="crop"></div>
-          <p>Look for long, arching fronds on the shaded forest floor. Each leaflet has a little thumb at its base, like the hilt of a sword.</p>
-        </article>
-        <div class="map">
-          <svg viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            <defs><pattern id="trees" width="32" height="36" patternUnits="userSpaceOnUse"><path fill="#8cc297" d="M11 9 6 20h10zM26 27l-3 6h6z"/></pattern></defs>
-            <rect width="600" height="420" fill="#e5efd6"/>
-            <path fill="#c1e3bd" d="M0 0H600V199Q535 212 510 158T405 94Q290 74 273 183T143 284L0 304ZM100 420Q219 373 320 270T510 235L600 312V420"/>
-            <rect width="600" height="420" fill="url(#trees)"/>
-            <g fill="none" stroke-linecap="round">
-              <path stroke="#93d3e2" stroke-width="17" d="M539-40C389 52 526 107 371 147S421 255 309 310 252 359 226 451"/>
-              <path stroke="#fff" stroke-width="20" d="M-20 222Q118 185 288 310T631 189M86-12Q51 150 157 209T-10 412"/>
-              <path stroke="#a78f70" stroke-width="2" stroke-dasharray="4 5" d="M-20 222Q118 185 288 310T631 189M86-12Q51 150 157 209T-10 412"/>
-              <path stroke="#20755d" stroke-width="6" d="M174 241Q178 191 249 186T284 137Q253 78 340 89C472 110 344 189 431 230Q469 246 449 287T390 302Q301 337 219 266Z"/>
-            </g>
-            <g font-family="Outfit, sans-serif" font-size="13" fill="#335c4b"><text x="235" y="346">Fern Creek</text><text x="355" y="197">Cedar Ridge</text><text x="154" y="132">Lookout</text></g>
-          </svg>
-          <span class="marker"><svg><use href="#pin"/></svg>Fern Hollow</span>
-        </div>
-        <div class="zone">Drop here to split</div>
+        <div class="hint"><svg viewBox="0 0 140 95" aria-hidden="true"><path d="M134 85C78 95 76 46 97 55S90 93 58 55Q31 17 7 12M16 30 6 11 31 8"/></svg><span>Try this tab</span></div>
       </div>
-      <div class="hint"><svg viewBox="0 0 140 95" aria-hidden="true"><path d="M134 85C78 95 76 46 97 55S90 93 58 55Q31 17 7 12M16 30 6 11 31 8"/></svg><span>Try this tab</span></div>
+      <div class="demo-foot" inert><span aria-live="polite">Try switching tabs in Firn.</span><button>↻　Reset demo</button></div>
+      <a class="scroll" href="#try" aria-label="Explore the interactive demo"><svg><use href="#arrow"/></svg></a>
+      <button class="pause" aria-label="Pause animations" title="Pause animations"><i></i></button>
     </div>
-    <div class="demo-foot"><span aria-live="polite">Try switching tabs in Firn.</span><button>↻　Reset demo</button></div>
   </section>
 
   <section class="wrap features" id="features">

@@ -8,4 +8,4 @@ This repository contains the public download site. Browser installers are attach
 
 GitHub Pages serves the root of the main branch. Open index.html locally to preview the site. The forest illustration, typography and interactive browser demo are served from this repository.
 
-The site uses [Outfit](assets/outfit-LICENSE.txt) and [Caveat](assets/caveat-LICENSE.txt) under the SIL Open Font License.
+The site uses [Fraunces](assets/fraunces-LICENSE.txt), [Outfit](assets/outfit-LICENSE.txt) and [Caveat](assets/caveat-LICENSE.txt) under the SIL Open Font License.

@@ -91,21 +91,74 @@ for (const swatch of all('.swatches button')) {
 
 const nav = $('header');
 const sections = all('.navlinks a[href^="#"]').map(a => [a, $(a.hash)]);
+const viewport = $('.stage');
+const runway = $('#home');
+const controls = all('.pause,.scroll');
+const clamp = n => Math.max(0, Math.min(1, n));
+let layout, lastProgress;
+
+// Measure the page once at rest, then invert its position and size to make
+// that exact tab fill the viewport. Scrolling removes the inversion.
+function measure() {
+  demo.style.transform = 'none';
+  const windowBox = demo.getBoundingClientRect();
+  const pageBox = pages.getBoundingClientRect();
+  const stageBox = viewport.getBoundingClientRect();
+  layout = {
+    travel: trial.offsetTop,
+    x: windowBox.left - stageBox.left, y: windowBox.top - stageBox.top,
+    insetX: pageBox.left - windowBox.left, insetY: pageBox.top - windowBox.top,
+    sx: stageBox.width / pageBox.width, sy: stageBox.height / pageBox.height,
+    mobile: matchMedia('(max-width:640px)').matches
+  };
+  demo.style.removeProperty('transform');
+  lastProgress = null;
+  onScroll();
+}
+function zoom(progress) {
+  if (progress === lastProgress) return;
+  lastProgress = progress;
+  const {sx,sy,x,y,insetX,insetY,mobile} = layout;
+  const remaining = 1 - progress;
+  const scaleX = 1 + (sx-1)*remaining;
+  const scaleY = 1 + (sy-1)*remaining;
+  const dx = -(x + insetX*sx)*remaining;
+  const dy = -(y + insetY*sy)*remaining;
+  // Preserve the lettering and the round sun when the window and tab
+  // have different aspect ratios.
+  const inner = 1 - progress * (1 - (mobile ? .78 : 1/Math.max(sx,sy)));
+  viewport.style.setProperty('--zoom', progress === 1 ? 'none' :
+    'translate3d(' + dx + 'px,' + dy + 'px,0) scale(' + scaleX + ',' + scaleY + ')');
+  viewport.style.setProperty('--fit-x', inner/scaleX);
+  viewport.style.setProperty('--fit-y', inner/scaleY);
+  viewport.style.setProperty('--round', 12*progress + 'px');
+  viewport.style.setProperty('--controls', clamp(1-progress*5));
+  viewport.style.setProperty('--reveal', clamp((progress-.72)/.28));
+  controls.forEach(c => { c.inert = progress >= .2; });
+  $('aside').inert = progress < .65;
+  $('.demo-foot').inert = progress < .8;
+  if (progress < .65 && stage !== 'start') showTab('start');
+}
 function onScroll() {
-  const box = trial.getBoundingClientRect();
-  const night = box.top <= 45 && box.bottom > 74;
+  const box = runway.getBoundingClientRect();
+  const scroll = clamp(-box.top / layout.travel);
+  const progress = reduced.matches ? Number(scroll >= .5) : scroll*scroll*(3-2*scroll);
+  const night = progress > .12 && box.bottom > 74;
   nav.classList.toggle('night', night);
-  nav.classList.toggle('solid', scrollY > 30);
+  nav.classList.toggle('solid', progress > .12);
   for (const [a, section] of sections) {
     const {top,bottom} = section.getBoundingClientRect();
-    a.classList.toggle('active', top < innerHeight*.45 && bottom > innerHeight*.45);
+    a.classList.toggle('active', section === trial ? night && progress > .65 :
+      top < innerHeight*.45 && bottom > innerHeight*.45);
   }
-  const progress = Math.min(1, Math.max(0, box.top / innerHeight));
-  demo.style.setProperty('--scale', reduced.matches ? 1 : 1 + progress*.19);
+  zoom(progress);
 }
-onScroll();
+measure();
+const observer = new ResizeObserver(measure);
+[viewport, demo, pages, $('.demo-foot')].forEach(el => observer.observe(el));
 addEventListener('scroll',onScroll,{passive:true});
-addEventListener('resize',onScroll);
+addEventListener('resize',measure);
+document.fonts.ready.then(measure);
 
 // Use a bounded, low-resolution transparent canvas only while the forest is in view.
 const hero = $('.hero'), canvas = $('.scene canvas'), ctx = canvas.getContext('2d');
@@ -115,7 +168,7 @@ let trail = [], rings = [];
 function resize() {
   width = hero.clientWidth;
   height = hero.clientHeight;
-  const ratio = Math.min(devicePixelRatio, 1.35, 1800 / width);
+  const ratio = Math.min(devicePixelRatio * Math.max(layout.sx, layout.sy), 2.5, 1800 / width);
   canvas.width = Math.round(width*ratio); canvas.height = Math.round(height*ratio);
   ctx.setTransform(ratio,0,0,ratio,0,0);
   trail = []; rings = [];
@@ -124,7 +177,9 @@ resize();
 new ResizeObserver(resize).observe(hero);
 function point(e) {
   if (paused || e.target.closest('a,button,.picker')) return;
-  const x = e.clientX, y = e.clientY - hero.getBoundingClientRect().top;
+  const rect = hero.getBoundingClientRect();
+  const x = (e.clientX-rect.left)*width/rect.width;
+  const y = (e.clientY-rect.top)*height/rect.height;
   if (y < height*.48) return;
   const prev = trail.at(-1);
   if (prev && tick - prev.t < .09 && Math.hypot(x-prev.x,y-prev.y) < 9) return;
@@ -137,25 +192,6 @@ function point(e) {
 hero.addEventListener('pointermove',point,{passive:true});
 hero.addEventListener('pointerdown',point,{passive:true});
 const motes = Array.from({length:50},() => [Math.random(),Math.random(),Math.random()*6.28]);
-function butterfly(x,y,size,phase,shade) {
-  ctx.save();
-  ctx.translate(x,y);
-  ctx.rotate(.4*Math.cos(phase*1.7));
-  const spread = .18 + .82*Math.abs(Math.cos(phase*9));
-  for(const side of [-1,1]){
-    ctx.save();
-    ctx.scale(side*size*spread,size);
-    ctx.fillStyle=shade;ctx.strokeStyle='#573322';ctx.lineWidth=1.2/size;
-    ctx.beginPath();
-    ctx.moveTo(0,.1);ctx.bezierCurveTo(.27,-.95,1.32,-1.15,.9,-.2);
-    ctx.quadraticCurveTo(.72,.13,.46,.14);
-    ctx.bezierCurveTo(.84,.7,.24,1,0,.38);
-    ctx.closePath();ctx.fill();ctx.stroke();
-    ctx.fillStyle='#fff8cf';ctx.beginPath();ctx.arc(.74,-.46,.11,0,7);ctx.fill();
-    ctx.restore();
-  }
-  ctx.fillStyle='#36281a';ctx.beginPath();ctx.ellipse(0,0,1.2,size*.54,0,0,7);ctx.fill();ctx.restore();
-}
 function paint(now) {
   frame = requestAnimationFrame(paint);
   if (now-last < 32) return;
@@ -182,9 +218,6 @@ function paint(now) {
     ctx.fillStyle=item.side>0?'#ffe16c':'#c5ed86';ctx.fill();ctx.restore();
   }
   ctx.globalAlpha=1;
-  butterfly(width*.265+width*.052*Math.sin(tick*.54),height*.744+height*.036*Math.sin(tick*1.53)+9*Math.sin(tick*3),13,tick,'#ff932e');
-  butterfly(width*.455+width*.068*Math.cos(tick*.44),height*.65+height*.032*Math.cos(tick*1.4),8,tick+.45,'#fff6c3');
-  butterfly(width*.84+width*.024*Math.sin(tick*.78),height*.71+height*.055*Math.sin(tick*1.1),10,tick+3,'#ffd35c');
 }
 function animate(){
   cancelAnimationFrame(frame);
@@ -196,5 +229,5 @@ function animate(){
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;animate()}).observe(hero);
 pause.onclick=()=>{paused=!paused;animate()};
 document.addEventListener('visibilitychange',animate);
-reduced.addEventListener('change',()=>{paused=reduced.matches;onScroll();animate();});
+reduced.addEventListener('change',()=>{paused=reduced.matches;measure();animate();});
 animate();
