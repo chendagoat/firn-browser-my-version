@@ -1,4 +1,4 @@
 {
-  "payload": "{\"macos-aarch64\":{\"sha256\":\"3b4e7a5d13de9cda86295afe2e6b85fb93603131b7a9d89e6c92a2526bd4b72e\",\"size\":5718512},\"version\":\"0.1.2\",\"windows-x86_64\":{\"sha256\":\"4e751a1c9dd5cc3950a25ddb110759e41c90aac5436dbe0309d3b35684b94901\",\"size\":19713365}}",
-  "signature": "e835253f7b811ae8277f2842709f43f502a341e63806c485473ba2463bc3cbe137ec25ceb22c339c8f3dece1eb1d51819fa6bdc652690f5a62399e37f4f7d00c"
+  "payload": "{\"macos-aarch64\":{\"sha256\":\"3b4e7a5d13de9cda86295afe2e6b85fb93603131b7a9d89e6c92a2526bd4b72e\",\"size\":5718512},\"version\":\"0.1.2\",\"windows-aarch64\":{\"sha256\":\"82fdac6e82e0e358e15624c13953621daddf73fbd32c5df9b76783dd08c5ea0e\",\"size\":17170259},\"windows-x86_64\":{\"sha256\":\"4e751a1c9dd5cc3950a25ddb110759e41c90aac5436dbe0309d3b35684b94901\",\"size\":19713365}}",
+  "signature": "5d8013c11017b3e18ac4d5fddf7881b13b92dfb2461c7d068f2bc6d88c097524196b42d4e3096f24cf7c10094ebc09b92905c67475965412ec9d619359cdde00"
 }

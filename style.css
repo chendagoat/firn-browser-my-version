@@ -7,7 +7,7 @@ html{scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;background:var(--paper);font:400 17px/1.45 Outfit,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
 h1,h2,h3,p{margin:0}
 button,a{color:inherit;font:inherit;border:0;background:none;cursor:pointer;padding:0;text-decoration:none;-webkit-tap-highlight-color:transparent}
-a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #009885;outline-offset:4px}
+a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #009885;outline-offset:4px}
 button,.pill,.get{transition:color .2s,background-color .2s,transform .2s}
 a:active,button:active{transform:scale(.97)}
 svg{width:1.18em;height:1.18em;flex:none;display:block}
@@ -59,7 +59,9 @@ h1{font-size:clamp(66px,min(10.5vw,16svh),188px);font-weight:605;letter-spacing:
 .picker button:not([aria-pressed=true]) span{display:none}
 .picker button:not([aria-pressed=true]):hover{background:#ffffff26}
 .picker button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
-.arch{font-size:.89em;border-left:1px solid #ffffff3d;line-height:1.4;padding:0 1.05em;white-space:nowrap;color:#ebf5ed}
+.arch{font:inherit;background:transparent;border:0;font-size:.89em;border-left:1px solid #ffffff3d;line-height:1.4;padding:0 1.05em;white-space:nowrap;color:#ebf5ed}
+select.arch{cursor:pointer;color-scheme:dark;padding-right:.2em;margin-right:.65em}
+select.arch option{color:var(--paper);background:var(--ink)}
 .get{background:var(--green);color:#0a3321;padding-inline:1.05em;font-weight:600}
 .get:hover{background:#dcffbc}
 .scroll,.pause{position:absolute;bottom:28px;display:grid;place-items:center;width:42px;height:42px;border:1px solid #ffffff80;border-radius:50%;background:#0c29234f;backdrop-filter:blur(10px);color:white}
@@ -140,7 +142,7 @@ details[open] summary:after{content:'−'}
 details a,#download small a{text-decoration:underline;text-underline-offset:3px}
 #download{padding:104px 6% 240px;background:linear-gradient(#ffeece97,#ffeece30 62%,transparent),url(assets/valley.webp) center 30%/cover;text-align:center}
 #download p{margin:14px 0 32px}
-.platforms{justify-content:center;gap:16px;margin-bottom:24px}
+.platforms{flex-wrap:wrap;justify-content:center;gap:16px;margin-bottom:24px}
 .platforms a{border-radius:20px;background:var(--dark);color:white;padding:18px 22px;gap:16px;text-align:left;font-size:20px;font-weight:560;line-height:1.25;min-width:280px;transition:.2s}
 .platforms svg:first-child{font-size:24px}
 .platforms svg:last-child{margin-left:auto;color:var(--green)}
@@ -199,4 +201,4 @@ footer>div{gap:32px;font-size:15px}
 @media(min-width:801px) and (max-width:950px){
   nav.wrap{gap:18px;font-size:15px}.navlinks{gap:18px}.pill{padding-inline:16px}
 }
-@media(max-width:375px){.arch{padding-inline:.45em}.picker button,.get{padding-inline:.52em}}
+@media(max-width:375px){.picker button[aria-pressed=true] span{display:none}.arch{padding-inline:.45em}.picker button,.get{padding-inline:.52em}}

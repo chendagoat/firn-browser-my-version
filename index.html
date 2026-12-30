@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#ffe4b2">
   <title>Firn Browser — Start fresh.</title>
-  <meta name="description" content="Try Firn, a desktop browser with Spaces, split tabs and a sidebar you can make your own. Download for Windows 11 and Apple Silicon Macs.">
+  <meta name="description" content="Try Firn, a desktop browser with Spaces, split tabs and a sidebar you can make your own. Download for Windows 11 x64, Windows 11 ARM64 and Apple Silicon Macs.">
   <meta property="og:title" content="Firn Browser — Start fresh.">
   <meta property="og:description" content="Make room for the web with Spaces, split tabs and a customizable sidebar.">
   <link rel="canonical" href="https://firnbrowser.pages.dev/">
@@ -15,8 +15,8 @@
   <link rel="preload" as="font" type="font/woff2" href="assets/fraunces.woff2" crossorigin>
   <link rel="preload" as="image" href="assets/valley.webp">
   <link rel="preload" as="font" type="font/woff2" href="assets/outfit.woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=2">
-  <script defer src="site.js?v=2"></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script defer src="site.js?v=3"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -68,7 +68,11 @@
                 <div class="picker" role="group" aria-label="Choose a Firn download">
                   <button data-os="windows" aria-pressed="true" aria-label="Windows"><svg><use href="#win"/></svg><span>Windows</span></button>
                   <button data-os="mac" aria-pressed="false" aria-label="macOS"><svg><use href="#mac"/></svg><span>macOS</span></button>
-                  <span class="arch" aria-live="polite">x64</span>
+                  <select class="arch" aria-label="Windows processor">
+                    <option value="windows">x64</option>
+                    <option value="arm64">ARM64</option>
+                  </select>
+                  <span class="arch" hidden>M-series</span>
                   <a class="get" href="https://github.com/themostsussybaka-oss/firn-browser/releases/download/v0.1.2/Firn-0.1.2-windows-x86_64.exe"><svg><use href="#down"/></svg>Download</a>
                 </div>
               </div>
@@ -130,7 +134,7 @@
   <section class="wrap faq" id="faq">
     <h2>Questions?</h2>
     <div>
-      <details><summary>Which computers can run Firn?</summary><p>Firn runs on Windows 11 x64 and on Apple Silicon Macs with macOS 14 or later. The Mac version is a preview. Intel Macs, Linux and mobile devices aren’t supported.</p></details>
+      <details><summary>Which computers can run Firn?</summary><p>Firn runs on Windows 11 and on Apple Silicon Macs with macOS 14 or later. Choose x64 for Intel or AMD, or ARM64 for Snapdragon. You can check System type in Windows Settings → System → About. The ARM64 and Mac builds are previews. Intel Macs, Linux and mobile devices aren’t supported.</p></details>
       <details><summary>How do I install it?</summary><p>On Windows, open the setup file. It installs Firn for your account and can download WebView2 if needed. On a Mac, open the disk image, drag Firn to Applications, then eject the disk image.</p><p>This early build has no Windows publisher signature or Apple notarization. Your system may warn you or block installation. Check the file’s SHA-256 against the <a href="https://github.com/themostsussybaka-oss/firn-browser/releases/tag/v0.1.2">release notes</a> before installing.</p></details>
       <details><summary>How do I open two tabs side by side?</summary><p>Drag a tab to the edge of the page and drop it when you see the split preview. Try the <a href="#try">interactive demo</a> above.</p></details>
       <details><summary>How do I update Firn?</summary><p>If you’re on 0.1.1 or earlier, quit Firn and install this version manually once. Starting with 0.1.2, Firn checks for updates at launch and daily. Choose <strong>View update</strong> in Firn, or open <strong>Settings → Browser settings and export</strong>. Firn verifies the download before you open the installer. Your browsing profile stays separate from the app.</p></details>
@@ -141,6 +145,7 @@
     <p>Version 0.1.2　·　Desktop preview</p>
     <div class="platforms">
       <a data-file="windows" href="https://github.com/themostsussybaka-oss/firn-browser/releases/download/v0.1.2/Firn-0.1.2-windows-x86_64.exe"><svg><use href="#win"/></svg><span>Windows 11<small>x64 · EXE</small></span><svg><use href="#down"/></svg></a>
+      <a data-file="arm64" href="https://github.com/themostsussybaka-oss/firn-browser/releases/download/v0.1.2/Firn-0.1.2-windows-aarch64.exe"><svg><use href="#win"/></svg><span>Windows 11<small>ARM64 · EXE · Preview</small></span><svg><use href="#down"/></svg></a>
       <a data-file="mac" href="https://github.com/themostsussybaka-oss/firn-browser/releases/download/v0.1.2/Firn-Apple-Silicon.dmg"><svg><use href="#mac"/></svg><span>macOS 14+<small>Apple Silicon · DMG</small></span><svg><use href="#down"/></svg></a>
     </div>
     <small>Windows is unsigned and macOS is not notarized. <a href="https://github.com/themostsussybaka-oss/firn-browser/releases/tag/v0.1.2">Release notes &amp; checksums ↗</a></small>

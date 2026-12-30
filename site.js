@@ -3,15 +3,42 @@ const $ = s => document.querySelector(s);
 const all = s => [...document.querySelectorAll(s)];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
+const architecture = $('select.arch');
+let selectedManually = false;
+
 function selectOS(os) {
   const mac = os === 'mac';
   for (const b of all('[data-os]')) b.setAttribute('aria-pressed', b.dataset.os === os);
-  $('.arch').textContent = mac ? 'M-series' : 'x64';
-  $('.get').href = $('[data-file=' + os + ']').href;
-  $('.get').setAttribute('aria-label', mac ? 'Download Firn for Apple Silicon, macOS 14 or later' : 'Download Firn for Windows 11 x64');
+  architecture.hidden = mac;
+  $('span.arch').hidden = !mac;
+  const file = mac ? 'mac' : architecture.value;
+  $('.get').href = $('[data-file=' + file + ']').href;
+  const label = mac ? 'Apple Silicon, macOS 14 or later'
+    : file === 'arm64' ? 'Windows 11 ARM64 preview' : 'Windows 11 x64';
+  $('.get').setAttribute('aria-label', 'Download Firn for ' + label);
 }
-selectOS(/Mac/.test(navigator.userAgentData?.platform || navigator.platform) && !navigator.maxTouchPoints ? 'mac' : 'windows');
-for (const b of all('[data-os]')) b.addEventListener('click', () => selectOS(b.dataset.os));
+const platform = navigator.userAgentData?.platform || navigator.platform || '';
+if (/Windows|Win32/i.test(platform) && /ARM64|aarch64/i.test(navigator.userAgent)) {
+  architecture.value = 'arm64';
+}
+selectOS(/mac/i.test(platform) && !navigator.maxTouchPoints ? 'mac' : 'windows');
+architecture.addEventListener('change', () => {
+  selectedManually = true;
+  selectOS('windows');
+});
+for (const b of all('[data-os]')) b.addEventListener('click', () => {
+  selectedManually = true;
+  selectOS(b.dataset.os);
+});
+// Only read the architecture hint locally. Browsers may decline to supply it.
+if (platform === 'Windows' && navigator.userAgentData?.getHighEntropyValues) {
+  navigator.userAgentData.getHighEntropyValues(['architecture']).then(info => {
+    if (!selectedManually && /^arm(64)?$/i.test(info.architecture)) {
+      architecture.value = 'arm64';
+      selectOS('windows');
+    }
+  }).catch(() => {});
+}
 
 function menu(open) {
   $('nav').classList.toggle('open', open);
