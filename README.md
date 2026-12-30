@@ -1,6 +1,6 @@
 # Firn Browser
 
-[Visit the Firn website](https://firnbrowser.pages.dev/) · [Download Firn for Windows or macOS](https://github.com/themostsussybaka-oss/firn-browser/releases/tag/v0.1.2)
+[Visit the Firn website](https://firnbrowser.pages.dev/) · [Download Firn for Windows or macOS](https://github.com/themostsussybaka-oss/firn-browser/releases/tag/v0.1.3)
 
 This repository contains the public download site. Browser installers are attached to GitHub Releases. Downloads are available for Windows 11 x64, Windows 11 ARM64 and Apple Silicon Macs with macOS 14 or newer. These builds are previews. Review the release notes and checksums before installation.
 

@@ -1,4 +1,4 @@
 {
-  "payload": "{\"macos-aarch64\":{\"sha256\":\"3b4e7a5d13de9cda86295afe2e6b85fb93603131b7a9d89e6c92a2526bd4b72e\",\"size\":5718512},\"version\":\"0.1.2\",\"windows-aarch64\":{\"sha256\":\"82fdac6e82e0e358e15624c13953621daddf73fbd32c5df9b76783dd08c5ea0e\",\"size\":17170259},\"windows-x86_64\":{\"sha256\":\"4e751a1c9dd5cc3950a25ddb110759e41c90aac5436dbe0309d3b35684b94901\",\"size\":19713365}}",
-  "signature": "5d8013c11017b3e18ac4d5fddf7881b13b92dfb2461c7d068f2bc6d88c097524196b42d4e3096f24cf7c10094ebc09b92905c67475965412ec9d619359cdde00"
+  "payload": "{\"macos-aarch64\":{\"sha256\":\"df0cdbcf2f2cd8574032e526e084cb0923afff9aaec894f511dec0fd15e5b1cd\",\"size\":5925082},\"version\":\"0.1.3\",\"windows-aarch64\":{\"sha256\":\"5627c9b9f071ab6a413f2ae2a305e7c88c11e83ba3d5b5369f177548db766363\",\"size\":18017947},\"windows-x86_64\":{\"sha256\":\"6cfb1f3ae612ea3d598c5bf1a9097413d0c1bb2581baed29553c1bf46313efb5\",\"size\":20646745}}",
+  "signature": "d1076eec8377ade6699b3434080e649e65651f9efff1a15a8ac62c45b4c96e951243a6fcfea2d1ea1617fce8995e94b3a8af38b407956c7f68c145216dcb650e"
 }
