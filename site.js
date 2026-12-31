@@ -67,7 +67,7 @@ function showTab(next,reverse=false) {
   stage = demo.dataset.stage = next;
   demo.classList.toggle('reverse', reverse);
   $('.address').textContent = addresses[next];
-  const cue = next === 'start' ? 'guide' : next === 'map' ? 'guide' : next === 'guide' ? 'map' : '';
+  const cue = {start:'guide',map:'guide',guide:'map'}[next];
   for (const btn of tabButtons) {
     const name = btn.dataset.tab;
     btn.setAttribute('aria-pressed', name === next || (next === 'both' && name !== 'start'));
@@ -120,7 +120,7 @@ const nav = $('header');
 const sections = all('.navlinks a[href^="#"]').map(a => [a, $(a.hash)]);
 const viewport = $('.stage');
 const runway = $('#home');
-const controls = all('.pause,.scroll');
+const scrollCue = $('.scroll');
 const clamp = n => Math.max(0, Math.min(1, n));
 let layout, lastProgress;
 
@@ -163,7 +163,7 @@ function zoom(progress) {
   viewport.style.setProperty('--round', 12*progress + 'px');
   viewport.style.setProperty('--controls', clamp(1-progress*5));
   viewport.style.setProperty('--reveal', clamp((progress-.72)/.28));
-  controls.forEach(c => { c.inert = progress >= .2; });
+  scrollCue.inert = progress >= .2;
   $('aside').inert = progress < .65;
   $('.demo-foot').inert = progress < .8;
   if (progress < .65 && stage !== 'start') showTab('start');
@@ -177,7 +177,7 @@ function onScroll() {
   nav.classList.toggle('solid', progress > .12);
   for (const [a, section] of sections) {
     const {top,bottom} = section.getBoundingClientRect();
-    a.classList.toggle('active', section === trial ? night && progress > .65 :
+    a.classList.toggle('active', section === trial ? progress > .65 && box.bottom > innerHeight*.45 :
       top < innerHeight*.45 && bottom > innerHeight*.45);
   }
   zoom(progress);

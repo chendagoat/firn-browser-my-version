@@ -10,9 +10,11 @@ Firn 0.1.2 and later check the signed [release feed](https://themostsussybaka-os
 
 ## Website
 
-Cloudflare Pages serves the public site at [firnbrowser.pages.dev](https://firnbrowser.pages.dev/). GitHub Pages also serves the root of the main branch as a [mirror](https://themostsussybaka-oss.github.io/firn-browser/). Open index.html locally to preview the site.
+Cloudflare Pages serves the public site at [firnbrowser.pages.dev](https://firnbrowser.pages.dev/). GitHub Pages also serves the root of the main branch as a [mirror](https://themostsussybaka-oss.github.io/firn-browser/). Keep it running, because installed copies of Firn read their update feed from it. Open index.html locally to preview the site.
 
-To update the Cloudflare site, run these commands from the repository root after committing the changes to main.
+For each release, replace the old version throughout `index.html` and this README, then search both files for the old number. When `style.css` or `site.js` changes, raise its `?v=` number in `index.html`. Never edit `updates/stable.json` by hand, because it is signed.
+
+Maintainers need Node.js, a POSIX shell and a Wrangler login with access to the `firnbrowser` project. To update the Cloudflare site, run these commands from the repository root after committing the changes to main.
 
 ```sh
 out=$(mktemp -d)
