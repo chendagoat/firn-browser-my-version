@@ -1,12 +1,12 @@
 # Firn Browser
 
-[Visit the Firn website](https://firnbrowser.pages.dev/) · [Download Firn for Windows or macOS](https://github.com/themostsussybaka-oss/firn-browser/releases/tag/v0.1.5)
+[Visit the Firn website](https://firnbrowser.pages.dev/) · [Download Firn for Windows or macOS](https://github.com/themostsussybaka-oss/firn-browser/releases/tag/v0.1.6)
 
 This repository contains the public download site. Browser installers are attached to GitHub Releases. Downloads are available for Windows 11 x64, Windows 11 ARM64 and Apple Silicon Macs with macOS 14 or newer. These builds are previews. Review the release notes and checksums before installation.
 
 ## Updates
 
-Firn 0.1.2 and later check the signed [release feed](https://themostsussybaka-oss.github.io/firn-browser/updates/stable.json) on GitHub Pages. Downloads come from GitHub Releases. Users of older versions need one manual upgrade. Firn 0.1.5 fixes Windows downloads and improves window focus and glass blur on Windows ARM64. From 0.1.4, choose **Restart to update** after downloading the update.
+Firn 0.1.2 and later check the signed [release feed](https://themostsussybaka-oss.github.io/firn-browser/updates/stable.json) on GitHub Pages. Downloads come from GitHub Releases. Users of older versions need one manual upgrade. Firn 0.1.6 adds a bookmarks bar with editable names, a choice of window control placement and Classic tab sizing. It also improves glass transparency on Windows ARM64. From 0.1.4, choose **Restart to update** after downloading the update.
 
 ## Website
 
